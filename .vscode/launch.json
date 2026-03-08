@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Python App",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/python/main.py",
+      "console": "integratedTerminal",
+      "preLaunchTask": "C#: Build DeviceDetector"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-In-One Device Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">📱</div>
+                <span>All-In-One</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" onclick="showView('dashboard')"><i>🏠</i> Dashboard</li>
+                <li onclick="pywebview.api.show_frame('AndroidManagerFrame')"><i>🤖</i> Android Manager</li>
+                <li onclick="pywebview.api.show_frame('BaseBackupFrame')"><i>💾</i> Backup & Restore</li>
+                <li onclick="pywebview.api.show_frame('ContactsManagerFrame')"><i>👤</i> Contacts</li>
+            </ul>
+            <div class="device-status">
+                <div class="status-dot online"></div>
+                <span id="device-name">Scanning...</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Welcome, Ahmad</h1>
+                <p>Manage your Samsung and Android devices with precision.</p>
+            </header>
+
+            <div class="card-grid">
+                <!-- Action Cards -->
+                <div class="card" onclick="pywebview.api.show_frame('AndroidManagerFrame')">
+                    <div class="card-icon blue">📂</div>
+                    <h3>Android Manager</h3>
+                    <p>Explore internal storage, transfer files, and manage media.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+
+                <div class="card" onclick="pywebview.api.show_frame('BaseBackupFrame')">
+                    <div class="card-icon green">💾</div>
+                    <h3>Backup & Restore</h3>
+                    <p>One-click backup for photos, videos, and app data.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+
+                <div class="card" onclick="pywebview.api.show_frame('ContactsManagerFrame')">
+                    <div class="card-icon orange">👤</div>
+                    <h3>Contacts Manager</h3>
+                    <p>Convert VCF to CSV and manage your phonebook.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+            </div>
+
+            <!-- Animated Status Section -->
+            <div class="status-panel">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Device Storage</span>
+                        <span id="storage-pct">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="storage-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

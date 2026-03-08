@@ -1,0 +1,64 @@
+<UserControl x:Class="AllInOneApp.WPF.Views.ContactsManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900" Background="#F3F4F6">
+    
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Contacts Manager" FontSize="28" FontWeight="Bold" Foreground="#1F2937" Margin="0,0,0,10"/>
+            <TextBlock Text="The software will scan your device for all contact data. You can then select specific people to backup." Foreground="#6B7280"/>
+            
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                <Button Content="🔍 Load Contacts from Device" Padding="20,10" Click="SearchPhoneClick"
+                        Background="White" BorderBrush="#E5E7EB" FontWeight="Bold"/>
+                <CheckBox x:Name="SelectAllCheck" Content="Mark All" VerticalAlignment="Center" Margin="30,0,0,0" Checked="SelectAll_Checked" Unchecked="SelectAll_Unchecked"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Contacts List -->
+        <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="5" Effect="{StaticResource ShadowEffect}">
+            <ListView x:Name="ContactsList" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Visible">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Width="50">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding IsSelected}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Full Name" Width="350" DisplayMemberBinding="{Binding Name}"/>
+                        <GridViewColumn Header="Phone Number" Width="300" DisplayMemberBinding="{Binding Phone}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+
+        <!-- Actions -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="SearchStatusText" Text="Ready" Foreground="#6B7280" Margin="0,0,20,0"/>
+                <ProgressBar x:Name="SearchProgress" Width="150" Height="4" Visibility="Collapsed" IsIndeterminate="True" Foreground="{StaticResource PrimaryBlue}"/>
+            </StackPanel>
+            
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="📥 Backup Selected to PC (VCF)" Padding="25,12" Click="ExportSelectedClick"
+                        Background="{StaticResource PrimaryBlue}" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

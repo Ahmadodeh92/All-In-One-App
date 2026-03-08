@@ -1,0 +1,64 @@
+<UserControl x:Class="AllInOneApp.WPF.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800" Background="#F3F4F6">
+    
+    <UserControl.Resources>
+        <DropShadowEffect x:Key="ShadowEffect" BlurRadius="15" Color="#000000" Opacity="0.05" ShadowDepth="4"/>
+    </UserControl.Resources>
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="Settings" FontSize="28" FontWeight="Bold" Foreground="#1F2937" Margin="0,0,0,8"/>
+            <TextBlock Text="Configure application behavior and system integration." Foreground="#6B7280"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- General Settings Card -->
+                <Border Background="White" CornerRadius="12" Padding="25" Margin="0,0,0,20" Effect="{StaticResource ShadowEffect}">
+                    <StackPanel>
+                        <TextBlock Text="General Configuration" FontSize="16" FontWeight="Bold" Foreground="#1F2937" Margin="0,0,0,20"/>
+                        
+                        <CheckBox x:Name="ChkAutoLaunch" Margin="0,0,0,15" Checked="SaveSettings" Unchecked="SaveSettings">
+                            <StackPanel Margin="10,0,0,0">
+                                <TextBlock Text="Launch on Device Connection" FontWeight="SemiBold" FontSize="14"/>
+                                <TextBlock Text="Automatically bring the app to front when a phone is plugged in." Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="ChkMinToTray" Margin="0,0,0,15" Checked="SaveSettings" Unchecked="SaveSettings">
+                            <StackPanel Margin="10,0,0,0">
+                                <TextBlock Text="Minimize to System Tray" FontWeight="SemiBold" FontSize="14"/>
+                                <TextBlock Text="Closing or minimizing the app will hide it in the tray instead." Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- About Card -->
+                <Border Background="White" CornerRadius="12" Padding="25" Effect="{StaticResource ShadowEffect}">
+                    <StackPanel>
+                        <TextBlock Text="About All-In-One Device Manager" FontSize="16" FontWeight="Bold" Foreground="#1F2937" Margin="0,0,0,20"/>
+                        
+                        <TextBlock Text="Version 2.0.0 (Pro Edition)" FontWeight="SemiBold" Foreground="#3B82F6"/>
+                        <TextBlock Text="A professional WPF-based manager for Android devices focusing on speed and precision." Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="20"/>
+                        
+                        <Separator Margin="0,20" Background="#F3F4F6"/>
+                        
+                        <TextBlock Text="Developed by Ahmad Odeh" Foreground="#6B7280" FontSize="12"/>
+                        <TextBlock Text="© 2026 All Rights Reserved." Foreground="#9CA3AF" FontSize="11" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

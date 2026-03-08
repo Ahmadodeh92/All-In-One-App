@@ -1,0 +1,70 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Clean Debug Build",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "New-Item -ItemType Directory -Force '${workspaceFolder}/build/debug' | Out-Null; Remove-Item -Force -Recurse '${workspaceFolder}/build/debug/*' -ErrorAction SilentlyContinue"
+            ],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean Release Build",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "New-Item -ItemType Directory -Force '${workspaceFolder}/build/release' | Out-Null; Remove-Item -Force -Recurse '${workspaceFolder}/build/release/*' -ErrorAction SilentlyContinue"
+            ],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build FileOps DLL (Debug)",
+            "type": "shell",
+            "command": "C:\\msys64\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-shared",
+                "-g",
+                "-o",
+                "${workspaceFolder}/build/debug/fileops_debug.dll",
+                "-std=c++17",
+                "${workspaceFolder}/cpp/*.cpp",
+                "-static-libgcc",
+                "-static-libstdc++"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build FileOps DLL (Release)",
+            "type": "shell",
+            "command": "C:\\msys64\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-shared",
+                "-O2",
+                "-o",
+                "${workspaceFolder}/build/release/fileops.dll",
+                "-std=c++17",
+                "${workspaceFolder}/cpp/*.cpp",
+                "-static-libgcc",
+                "-static-libstdc++"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}

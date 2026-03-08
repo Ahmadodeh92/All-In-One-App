@@ -1,0 +1,87 @@
+<UserControl x:Class="AllInOneApp.WPF.Views.BackupRestoreView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800" Background="#F3F4F6">
+    
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Backup &amp; Restore" FontSize="28" FontWeight="Bold" Foreground="#1F2937" Margin="0,0,0,10"/>
+            <TextBlock Text="Scan device to calculate sizes. Selected categories will be backed up to your PC." Foreground="#6B7280" Margin="0,0,0,20"/>
+            
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <Button Content="🔍 Scan Device Contents" Padding="20,10" Click="ScanDeviceClick"
+                        Background="White" BorderBrush="#E5E7EB" FontWeight="Bold"/>
+                <Button Content="Select Destination" Padding="15,10" Margin="15,0,0,0" Click="BrowseClick" 
+                        Background="White" BorderBrush="#E5E7EB"/>
+                <CheckBox x:Name="CheckAllBox" Content="Select All Categories" VerticalAlignment="Center" Margin="30,0,0,0" 
+                          Checked="CheckAll_Checked" Unchecked="CheckAll_Unchecked"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Storage Summary Table -->
+        <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="10" Effect="{StaticResource ShadowEffect}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <ListView x:Name="StorageTable" Grid.Row="0" BorderThickness="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="50">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected}" Click="CategoryCheckbox_Click"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Category" Width="180" DisplayMemberBinding="{Binding Category}"/>
+                            <GridViewColumn Header="Files" Width="120" DisplayMemberBinding="{Binding Count}"/>
+                            <GridViewColumn Header="Total Size" Width="150" DisplayMemberBinding="{Binding Size}"/>
+                            <GridViewColumn Header="Status" Width="120">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Status}" 
+                                               Foreground="{Binding StatusColor}" 
+                                               FontWeight="Bold"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- Grand Total Footer -->
+                <Border Grid.Row="1" Background="#F9FAFB" Padding="15,10" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="Total Selected for Backup:" Foreground="#6B7280" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="GrandTotalSizeText" Text="0.00 MB" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryBlue}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Margin="0,30,0,0">
+            <ProgressBar x:Name="BackupProgress" Height="12" Foreground="#3B82F6" Background="#E5E7EB" BorderThickness="0" Margin="0,0,0,10"/>
+            <Grid>
+                <TextBlock x:Name="ProgressText" Text="Ready" Foreground="#6B7280" VerticalAlignment="Center"/>
+                <Button Content="Start Selected Backup" HorizontalAlignment="Right" Width="220" Height="45" Click="StartBackupClick"
+                        Background="{StaticResource PrimaryBlue}" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>
